@@ -1,4 +1,4 @@
-"""Servicio de laboratorio AIS86 S12: un servicio pequeño que se puede romper a propósito.
+﻿"""Servicio de laboratorio AIS86 S12: un servicio pequeño que se puede romper a propósito.
 
 Endpoints:
   GET  /            responde quién atendió (réplica), su contador y la versión
@@ -54,7 +54,7 @@ def raiz(resp: Response):
 @app.get("/health")
 def health(resp: Response):
     cerrar(resp)
-    if os.getenv("ROMPER_HEALTH") == "1":
+    if True:
         resp.status_code = 500
         return {"ok": False, "replica": REPLICA}
     return {"ok": True, "replica": REPLICA}
